@@ -1,382 +1,899 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Mavsi The Creator | Filmmaker & Visual Storyteller</title>
-
-  <meta name="description" content="The creative world of Mavsi The Creator — filmmaker, cinematographer and motion designer.">
-
-  <meta name="theme-color" content="#080808">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
-</head>
-
-<body>
-
-  <!-- NAVIGATION -->
-  <header class="site-header">
-    <a href="#home" class="brand">
-      MAVSI<span>.</span>
-    </a>
-
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span>
-      <span></span>
-    </button>
-
-    <nav class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <a href="#contact" class="header-cta">Let's talk <span>↗</span></a>
-  </header>
-
-
-  <main>
-
-    <!-- HERO -->
-    <section class="hero" id="home">
-
-      <div class="hero-top">
-        <span class="eyebrow">INDEPENDENT CREATIVE / NIGERIA</span>
-        <span class="hero-index">PORTFOLIO — 2026</span>
-      </div>
-
-      <div class="hero-content">
-        <p class="hero-intro">WELCOME TO MY CREATIVE SPACE</p>
-
-        <h1>
-          I MAKE<br>
-          IDEAS <em>MOVE.</em>
-        </h1>
-
-        <div class="hero-bottom">
-          <p>
-            Filmmaker, visual storyteller and motion designer.
-            Creating visual experiences that make people feel something.
-          </p>
-
-          <a href="#work" class="round-link" aria-label="Explore my work">
-            ↓
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-footer">
-        <span>CREATIVITY WITHOUT LIMITS.</span>
-        <span>SCROLL TO EXPLORE ↓</span>
-      </div>
-
-    </section>
-
-
-    <!-- INTRODUCTION -->
-    <section class="intro-section section-padding">
-
-      <div class="section-label">
-        <span>01 / THE CREATIVE</span>
-        <span>INTRODUCTION</span>
-      </div>
-
-      <div class="intro-content">
-        <h2>
-          Not just creating visuals.
-          <span>Creating experiences.</span>
-        </h2>
-
-        <p>
-          I am Mavsi The Creator, an independent creative passionate
-          about filmmaking, cinematography and motion design.
-          I turn ideas into visual stories, one frame at a time.
-        </p>
-      </div>
-
-    </section>
-
-
-    <!-- WORK -->
-    <section class="work-section section-padding" id="work">
-
-      <div class="section-label">
-        <span>02 / SELECTED WORK</span>
-        <span>THE PORTFOLIO</span>
-      </div>
-
-      <div class="work-heading">
-        <h2>Selected <em>Works.</em></h2>
-        <p>A collection of visual stories and creative experiments.</p>
-      </div>
-
-
-      <!-- FILMMAKING -->
-      <div class="category-section">
-
-        <div class="category-heading">
-          <div>
-            <span class="category-number">01</span>
-            <h3>Filmmaking</h3>
-          </div>
-
-          <span class="category-count">03 PROJECTS</span>
-        </div>
-
-        <div class="video-grid" data-category="filmmaking">
-          <!-- Videos inserted by script.js -->
-        </div>
-
-      </div>
-
-
-      <!-- CINEMATOGRAPHY -->
-      <div class="category-section">
-
-        <div class="category-heading">
-          <div>
-            <span class="category-number">02</span>
-            <h3>Cinematography</h3>
-          </div>
-
-          <span class="category-count">04 PROJECTS</span>
-        </div>
-
-        <div class="video-grid" data-category="cinematography">
-          <!-- Videos inserted by script.js -->
-        </div>
-
-      </div>
-
-
-      <!-- MOTION DESIGN -->
-      <div class="category-section">
-
-        <div class="category-heading">
-          <div>
-            <span class="category-number">03</span>
-            <h3>Motion Design</h3>
-          </div>
-
-          <span class="category-count">04 PROJECTS</span>
-        </div>
-
-        <div class="video-grid" data-category="motion">
-          <!-- Videos inserted by script.js -->
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- CREATIVE STATEMENT -->
-    <section class="statement-section">
-
-      <span class="eyebrow">A CREATIVE PHILOSOPHY</span>
-
-      <h2>
-        Every frame has a story.
-        <em>Every story deserves to be seen.</em>
-      </h2>
-
-      <span class="statement-signature">— MAVSI THE CREATOR</span>
-
-    </section>
-
-
-    <!-- ABOUT -->
-    <section class="about-section section-padding" id="about">
-
-      <div class="section-label">
-        <span>03 / BEHIND THE WORK</span>
-        <span>MY STORY</span>
-      </div>
-
-      <div class="about-layout">
-
-        <div class="portrait-frame">
-          <img
-            src="media/mavsi-portrait.jpg"
-            alt="Portrait of Mavsi The Creator"
-            onerror="this.style.display='none'; this.parentElement.classList.add('portrait-placeholder');"
-          >
-
-          <span class="portrait-caption">THE CREATIVE BEHIND THE CAMERA</span>
-        </div>
-
-        <div class="about-copy">
-
-          <span class="eyebrow">A LITTLE ABOUT ME</span>
-
-          <h2>
-            The person<br>
-            behind the <em>vision.</em>
-          </h2>
-
-          <p>
-            My name is Emmanuel Chigozirim, professionally known as
-            Mavsi The Creator.
-          </p>
-
-          <p>
-            Born in Lagos and originally from Delta State, my journey
-            has taken me through different places and experiences.
-            In 2019, I relocated to Onitsha, Anambra State.
-          </p>
-
-          <p>
-            My passion for visual storytelling continues to shape
-            how I see the world. What started as an interest in
-            creating has grown into a commitment to bringing ideas
-            to life through visuals.
-          </p>
-
-          <p>
-            I am still learning, experimenting and building.
-            Every project is another opportunity to become better.
-          </p>
-
-          <a href="#contact" class="text-link">
-            WORK WITH ME <span>↗</span>
-          </a>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- SERVICES -->
-    <section class="services-section section-padding" id="services">
-
-      <div class="section-label">
-        <span>04 / WHAT I DO</span>
-        <span>CREATIVE SERVICES</span>
-      </div>
-
-      <div class="services-heading">
-        <h2>Ideas into <em>reality.</em></h2>
-
-        <p>
-          From the first concept to the final frame,
-          let's create something worth remembering.
-        </p>
-      </div>
-
-      <div class="services-list">
-
-        <div class="service-item">
-          <span>01</span>
-          <h3>Filmmaking</h3>
-          <span class="service-arrow">↗</span>
-        </div>
-
-        <div class="service-item">
-          <span>02</span>
-          <h3>Event Videography</h3>
-          <span class="service-arrow">↗</span>
-        </div>
-
-        <div class="service-item">
-          <span>03</span>
-          <h3>Cinematography</h3>
-          <span class="service-arrow">↗</span>
-        </div>
-
-        <div class="service-item">
-          <span>04</span>
-          <h3>Motion Design</h3>
-          <span class="service-arrow">↗</span>
-        </div>
-
-        <div class="service-item">
-          <span>05</span>
-          <h3>Creative Editing</h3>
-          <span class="service-arrow">↗</span>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- CONTACT -->
-    <section class="contact-section section-padding" id="contact">
-
-      <div class="section-label">
-        <span>05 / LET'S CREATE</span>
-        <span>GET IN TOUCH</span>
-      </div>
-
-      <div class="contact-content">
-
-        <span class="eyebrow">HAVE A PROJECT IN MIND?</span>
-
-        <h2>
-          Let's bring<br>
-          your ideas <em>to life.</em>
-        </h2>
-
-        <a href="mailto:Mavsimech@gmail.com" class="contact-email">
-          Mavsimech@gmail.com <span>↗</span>
-        </a>
-
-        <a
-          href="https://wa.me/2347026906976"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-button"
-        >
-          START A CONVERSATION ↗
-        </a>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-
-    <a href="#home" class="footer-brand">MAVSI<span>.</span></a>
-
-    <p>Ideas deserve to be seen.</p>
-
-    <div class="social-links">
-
-      <a href="https://www.instagram.com/heismavsi/"
-         target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-
-      <a href="https://www.tiktok.com/@heismavsi"
-         target="_blank" rel="noopener noreferrer">TikTok ↗</a>
-
-      <a href="mailto:Mavsimech@gmail.com">Email ↗</a>
-
-    </div>
-
-    <div class="footer-bottom">
-      <span>© <span id="year">2026</span> MAVSI THE CREATOR</span>
-      <span>DESIGNED WITH INTENTION.</span>
-    </div>
-
-  </footer>
-
-
-  <script src="script.js"></script>
-
-</body>
-</html>
+/* =========================================
+   MAVSI THE CREATOR
+   CINEMATIC MONOCHROME PORTFOLIO
+========================================= */
+
+:root {
+  --black: #080808;
+  --black-soft: #101010;
+  --white: #f5f5f2;
+  --grey: #999999;
+  --line: rgba(255,255,255,0.16);
+  --font-main: "DM Sans", sans-serif;
+  --font-display: "Playfair Display", serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--white);
+  color: var(--black);
+}
+
+
+/* NAVIGATION */
+
+.site-header {
+  width: 100%;
+  height: 78px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(8,8,8,0.94);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(15px);
+}
+
+.brand,
+.footer-brand {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.brand span,
+.footer-brand span {
+  color: var(--grey);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+
+.nav-links a,
+.header-cta {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #c5c5c5;
+  transition: color .3s ease;
+}
+
+.nav-links a:hover,
+.header-cta:hover {
+  color: white;
+}
+
+.header-cta span {
+  margin-left: 7px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+
+/* HERO */
+
+.hero {
+  min-height: 690px;
+  padding: 45px 6% 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-top,
+.hero-footer,
+.section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.eyebrow,
+.hero-index,
+.hero-footer,
+.section-label,
+.category-count,
+.category-number,
+.portrait-caption,
+.statement-signature {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--grey);
+}
+
+.hero-content {
+  padding: 75px 0 65px;
+}
+
+.hero-intro {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--grey);
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(75px, 15vw, 190px);
+  line-height: .83;
+  font-weight: 600;
+  letter-spacing: -10px;
+}
+
+.hero h1 em,
+.work-heading h2 em,
+.about-copy h2 em,
+.services-heading h2 em,
+.contact-content h2 em {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.hero-bottom {
+  margin-top: 45px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.hero-bottom p {
+  max-width: 350px;
+  color: var(--grey);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.round-link {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  transition: background .3s, color .3s;
+}
+
+.round-link:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+
+/* GENERAL SPACING */
+
+.section-padding {
+  padding: 110px 6%;
+}
+
+.section-label {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+
+/* INTRO */
+
+.intro-content {
+  max-width: 850px;
+  padding: 85px 0 0 15%;
+}
+
+.intro-content h2 {
+  font-size: clamp(35px, 6vw, 75px);
+  line-height: 1.1;
+  letter-spacing: -3px;
+  font-weight: 500;
+}
+
+.intro-content h2 span {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--grey);
+}
+
+.intro-content p {
+  margin-top: 30px;
+  max-width: 480px;
+  color: var(--grey);
+  font-size: 14px;
+  line-height: 2;
+}
+
+
+/* WORK */
+
+.work-heading {
+  padding: 75px 0 90px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+}
+
+.work-heading h2,
+.services-heading h2 {
+  font-size: clamp(48px, 8vw, 100px);
+  line-height: .95;
+  letter-spacing: -5px;
+  font-weight: 500;
+}
+
+.work-heading p,
+.services-heading p {
+  max-width: 260px;
+  color: var(--grey);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.category-section {
+  margin-bottom: 100px;
+}
+
+.category-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 23px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--line);
+}
+
+.category-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.category-heading h3 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.category-number {
+  color: var(--grey);
+}
+
+
+/* VIDEO GRID */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px 24px;
+}
+
+.video-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #0c0c0c;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 7px;
+  padding: 7px;
+  transition:
+    border-color .35s ease,
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+.video-card:hover {
+  border-color: rgba(255,255,255,.55);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 45px rgba(0,0,0,.4);
+}
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  position: relative;
+  background: #171717;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 4px;
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+.video-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 8px 9px;
+}
+
+.video-info h3 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.video-info p {
+  font-size: 9px;
+  color: var(--grey);
+  letter-spacing: .5px;
+}
+
+
+/* CREATIVE STATEMENT */
+
+.statement-section {
+  min-height: 440px;
+  padding: 100px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #111;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.statement-section h2 {
+  max-width: 900px;
+  margin: 35px 0;
+  font-size: clamp(35px, 6vw, 75px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -3px;
+}
+
+.statement-section h2 em {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--grey);
+  font-weight: 500;
+}
+
+.statement-signature {
+  font-size: 9px;
+}
+
+
+/* ABOUT */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 9%;
+  align-items: center;
+  padding-top: 75px;
+}
+
+.portrait-frame {
+  min-height: 490px;
+  background: #151515;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 490px;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+.portrait-placeholder::before {
+  content: "YOUR PORTRAIT";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.portrait-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  font-size: 8px;
+  color: white;
+}
+
+.about-copy h2 {
+  margin: 25px 0;
+  font-size: clamp(43px, 6vw, 75px);
+  line-height: 1;
+  letter-spacing: -4px;
+  font-weight: 500;
+}
+
+.about-copy p {
+  margin-bottom: 18px;
+  color: var(--grey);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--white);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.text-link span {
+  margin-left: 10px;
+}
+
+
+/* SERVICES */
+
+.services-heading {
+  padding: 75px 0 65px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+}
+
+.services-list {
+  border-top: 1px solid var(--line);
+}
+
+.service-item {
+  display: grid;
+  grid-template-columns: 70px 1fr 30px;
+  align-items: center;
+  padding: 28px 10px;
+  border-bottom: 1px solid var(--line);
+  transition: padding .3s ease;
+}
+
+.service-item:hover {
+  padding-left: 22px;
+}
+
+.service-item > span:first-child {
+  color: var(--grey);
+  font-size: 10px;
+}
+
+.service-item h3 {
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.service-arrow {
+  color: var(--grey);
+  font-size: 20px;
+}
+
+
+/* CONTACT */
+
+.contact-section {
+  background: #111;
+  border-top: 1px solid var(--line);
+}
+
+.contact-content {
+  padding: 85px 0 30px;
+}
+
+.contact-content h2 {
+  margin: 30px 0;
+  font-size: clamp(55px, 10vw, 125px);
+  line-height: .95;
+  letter-spacing: -7px;
+  font-weight: 500;
+}
+
+.contact-content h2 em {
+  color: var(--grey);
+}
+
+.contact-email {
+  display: inline-block;
+  margin-top: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(14px, 2vw, 20px);
+}
+
+.contact-email span {
+  margin-left: 12px;
+}
+
+.contact-button {
+  display: table;
+  margin-top: 45px;
+  padding: 17px 25px;
+  background: var(--white);
+  color: var(--black);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: background .3s, color .3s;
+}
+
+.contact-button:hover {
+  background: #bdbdbd;
+}
+
+
+/* FOOTER */
+
+.site-footer {
+  padding: 45px 6% 20px;
+}
+
+.footer-brand {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.site-footer > p {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--grey);
+  font-size: 15px;
+}
+
+.social-links {
+  display: flex;
+  gap: 25px;
+  margin: 35px 0 50px;
+}
+
+.social-links a {
+  color: #bbb;
+  font-size: 10px;
+  transition: color .3s;
+}
+
+.social-links a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--grey);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 850px) {
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .about-layout {
+    gap: 5%;
+  }
+
+  .portrait-frame,
+  .portrait-frame img {
+    min-height: 400px;
+    height: 400px;
+  }
+
+}
+
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 650px) {
+
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  .site-header {
+    height: 68px;
+    padding: 0 6%;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 35px;
+    padding: 8px 0;
+    z-index: 1002;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 1px;
+    background: white;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    padding: 30px 6%;
+    background: #0b0b0b;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 610px;
+    padding: 30px 6% 20px;
+  }
+
+  .hero-index {
+    font-size: 7px;
+  }
+
+  .hero-intro {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-size: clamp(65px, 17vw, 105px);
+    letter-spacing: -5px;
+  }
+
+  .hero-content {
+    padding: 70px 0;
+  }
+
+  .hero-bottom {
+    margin-top: 35px;
+  }
+
+  .hero-bottom p {
+    max-width: 260px;
+    font-size: 11px;
+  }
+
+  .round-link {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .hero-footer {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .section-padding {
+    padding: 75px 6%;
+  }
+
+  .section-label {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .intro-content {
+    padding: 60px 0 0;
+  }
+
+  .intro-content h2 {
+    font-size: 42px;
+    letter-spacing: -2px;
+  }
+
+  .intro-content p {
+    font-size: 12px;
+  }
+
+  .work-heading,
+  .services-heading {
+    padding: 55px 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .work-heading h2,
+  .services-heading h2 {
+    font-size: 57px;
+    letter-spacing: -3px;
+  }
+
+  .work-heading p,
+  .services-heading p {
+    font-size: 11px;
+  }
+
+  .category-section {
+    margin-bottom: 70px;
+  }
+
+  .category-heading h3 {
+    font-size: 19px;
+  }
+
+  .category-count {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .video-card {
+    padding: 5px;
+    border-radius: 6px;
+  }
+
+  .video-info {
+    padding: 13px 7px 8px;
+  }
+
+  .video-info h3 {
+    font-size: 10px;
+  }
+
+  .video-info p {
+    font-size: 8px;
+  }
+
+  .statement-section {
+    min-height: 350px;
+    padding: 75px 7%;
+  }
+
+  .statement-section h2 {
+    font-size: 40px;
+    letter-spacing: -2px;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding-top: 50px;
+  }
+
+  .portrait-frame,
+  .portrait-frame img {
+    min-height: 400px;
+    height: 400px;
+  }
+
+  .about-copy h2 {
+    font-size: 57px;
+    letter-spacing: -3px;
+  }
+
+  .about-copy p {
+    font-size: 12px;
+  }
+
+  .service-item {
+    grid-template-columns: 40px 1fr 25px;
+    padding: 23px 5px;
+  }
+
+  .service-item h3 {
+    font-size: 22px;
+  }
+
+  .contact-content {
+    padding-top: 65px;
+  }
+
+  .contact-content h2 {
+    font-size: 65px;
+    letter-spacing: -4px;
+  }
+
+  .contact-email {
+    font-size: 14px;
+  }
+
+  .social-links {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-bottom {
+    font-size: 7px;
+    letter-spacing: .8px;
+  }
+
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
 }}
