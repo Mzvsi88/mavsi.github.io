@@ -1,118 +1,290 @@
 
-// =========================================
-// MAVSI THE CREATOR — VIDEO COLLECTION
-// Bunny Stream video embeds
-// =========================================
+"use strict";
 
-const videoCategories = {
-  filmmaking: [
-    "794cf06d-89b7-4345-91cb-39d2305b86cd",
-    "5953581d-2b94-49aa-a2b5-84224f93faa1",
-    "4ae30ac2-e98d-4ca1-947b-5d0049ede1c4"
-  ],
+/* =========================================
+   MAVSI THE CREATOR
+   Portfolio interactions and Bunny Stream
+========================================= */
 
-  cinematography: [
-    "0d893713-b9f3-4a1a-bbcb-2e9be1324a56",
-    "6410c3ed-faa4-4ef9-9055-e5a3840da818",
-    "65b78c25-8918-4115-8eef-78ff3e7cd8fe",
-    "2adc69b6-6acc-406b-8601-86a1fa6b4e1b"
-  ],
-
-  motion: [
-    "fee9b2a4-6eb7-4ce8-a363-2e4c98b383b8",
-    "842c5834-091a-4b23-bfc3-ee0f01bd82e9",
-    "260269d6-9748-439d-ac90-7b71d3274311",
-    "a6764674-4d9f-4a7c-9859-43b16c081fe1"
-  ]
-};
-
-// Bunny Stream library ID
 const BUNNY_LIBRARY_ID = "828880";
+const BUNNY_PLAYER = "https://player.mediadelivery.net/embed";
 
-// Generate video cards
-function createVideoCard(videoId, index, category) {
-  const card = document.createElement("article");
-  card.className = "video-card";
+const projects = [
+  {
+    id: "794cf06d-89b7-4345-91cb-39d2305b86cd",
+    category: "filmmaking",
+    title: "Filmmaking — 01",
+    number: "01"
+  },
+  {
+    id: "5953581d-2b94-49aa-a2b5-84224f93faa1",
+    category: "filmmaking",
+    title: "Filmmaking — 02",
+    number: "02"
+  },
+  {
+    id: "4ae30ac2-e98d-4ca1-947b-5d0049ede1c4",
+    category: "filmmaking",
+    title: "Filmmaking — 03",
+    number: "03"
+  },
+  {
+    id: "0d893713-b9f3-4a1a-bbcb-2e9be1324a56",
+    category: "cinematography",
+    title: "Cinematography — 01",
+    number: "04"
+  },
+  {
+    id: "6410c3ed-faa4-4ef9-9055-e5a3840da818",
+    category: "cinematography",
+    title: "Cinematography — 02",
+    number: "05"
+  },
+  {
+    id: "65b78c25-8918-4115-8eef-78ff3e7cd8fe",
+    category: "cinematography",
+    title: "Cinematography — 03",
+    number: "06"
+  },
+  {
+    id: "2adc69b6-6acc-406b-8601-86a1fa6b4e1b",
+    category: "cinematography",
+    title: "Cinematography — 04",
+    number: "07"
+  },
+  {
+    id: "fee9b2a4-6eb7-4ce8-a363-2e4c98b383b8",
+    category: "motion",
+    title: "Motion Design — 01",
+    number: "08"
+  },
+  {
+    id: "842c5834-091a-4b23-bfc3-ee0f01bd82e9",
+    category: "motion",
+    title: "Motion Design — 02",
+    number: "09"
+  },
+  {
+    id: "260269d6-9748-439d-ac90-7b71d3274311",
+    category: "motion",
+    title: "Motion Design — 03",
+    number: "10"
+  },
+  {
+    id: "a6764674-4d9f-4a7c-9859-43b16c081fe1",
+    category: "motion",
+    title: "Motion Design — 04",
+    number: "11"
+  }
+];
 
-  const frame = document.createElement("div");
-  frame.className = "video-frame";
+/* RENDER PROJECT CARDS */
+
+const workGrid = document.querySelector("#work-grid");
+
+function renderProjects() {
+  if (!workGrid) return;
+
+  workGrid.innerHTML = projects.map((project) => `
+    <article class="work-card reveal" data-category="${project.category}">
+      <div class="video-frame">
+        <span class="video-number">PROJECT ${project.number}</span>
+
+        <div class="video-placeholder">
+          <button
+            class="play-button"
+            type="button"
+            aria-label="Play ${project.title}"
+            data-video-id="${project.id}"
+          >▶</button>
+        </div>
+      </div>
+
+      <div class="work-meta">
+        <h3>${project.title}</h3>
+        <span>${project.category === "motion" ? "Motion Design" : project.category}</span>
+      </div>
+    </article>
+  `).join("");
+
+  observeReveals();
+}
+
+renderProjects();
+
+/* LOAD BUNNY PLAYER WHEN PLAY IS PRESSED */
+
+workGrid?.addEventListener("click", (event) => {
+  const button = event.target.closest(".play-button");
+  if (!button) return;
+
+  const videoId = button.dataset.videoId;
+  const frame = button.closest(".video-frame");
+
+  if (!videoId || !frame) return;
 
   const iframe = document.createElement("iframe");
 
   iframe.src =
-    `https://player.mediadelivery.net/embed/${BUNNY_LIBRARY_ID}/${videoId}?autoplay=true&muted=true&loop=true&preload=true&responsive=true`;
+    `${BUNNY_PLAYER}/${BUNNY_LIBRARY_ID}/${videoId}` +
+    "?autoplay=true&preload=true";
 
-  iframe.title = `${category} project ${index + 1}`;
+  iframe.title = "Mavsi The Creator portfolio video";
   iframe.loading = "lazy";
   iframe.allow =
-    "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen";
+    "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;";
   iframe.allowFullscreen = true;
+  iframe.setAttribute("frameborder", "0");
 
+  frame.innerHTML = "";
   frame.appendChild(iframe);
+});
 
-  const info = document.createElement("div");
-  info.className = "video-info";
+/* CATEGORY FILTERS */
 
-  const heading = document.createElement("h3");
-  heading.textContent = `${category} 0${index + 1}`;
+const filterButtons = document.querySelectorAll(".filter-btn");
 
-  const description = document.createElement("p");
-  description.textContent = "Mavsi The Creator";
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
 
-  info.append(heading, description);
-  card.append(frame, info);
+    filterButtons.forEach((item) => {
+      item.classList.remove("active");
+    });
 
-  return card;
+    button.classList.add("active");
+
+    document.querySelectorAll(".work-card").forEach((card) => {
+      const shouldShow =
+        filter === "all" || card.dataset.category === filter;
+
+      card.classList.toggle("hidden", !shouldShow);
+
+      if (shouldShow) {
+        card.style.animation = "none";
+        void card.offsetWidth;
+        card.style.animation = "";
+      }
+    });
+  });
+});
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector(".main-nav");
+const navLinks = document.querySelectorAll(".nav-link");
+
+function closeMenu() {
+  menuToggle?.classList.remove("open");
+  mainNav?.classList.remove("open");
+  menuToggle?.setAttribute("aria-expanded", "false");
+  menuToggle?.setAttribute("aria-label", "Open navigation");
 }
 
-// Render each category
-function renderVideos(categoryKey, containerSelector, categoryName) {
-  const container = document.querySelector(containerSelector);
+menuToggle?.addEventListener("click", () => {
+  const isOpen = menuToggle.classList.toggle("open");
 
-  if (!container) return;
+  mainNav?.classList.toggle("open", isOpen);
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation" : "Open navigation"
+  );
+});
 
-  container.innerHTML = "";
+navLinks.forEach((link) => {
+  link.addEventListener("click", closeMenu);
+});
 
-  videoCategories[categoryKey].forEach((videoId, index) => {
-    container.appendChild(
-      createVideoCard(videoId, index, categoryName)
+/* ACTIVE NAV LINK */
+
+const sections = document.querySelectorAll("main section[id]");
+
+if ("IntersectionObserver" in window) {
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        navLinks.forEach((link) => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${entry.target.id}`
+          );
+        });
+      });
+    },
+    {
+      rootMargin: "-35% 0px -55% 0px"
+    }
+  );
+
+  sections.forEach((section) => navObserver.observe(section));
+}
+
+/* SCROLL REVEALS */
+
+let revealObserver;
+
+function observeReveals() {
+  const revealElements = document.querySelectorAll(
+    ".reveal:not(.visible)"
+  );
+
+  if (!("IntersectionObserver" in window)) {
+    revealElements.forEach((element) => {
+      element.classList.add("visible");
+    });
+    return;
+  }
+
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
     );
+  }
+
+  revealElements.forEach((element) => {
+    revealObserver.observe(element);
   });
 }
 
-// Render all 11 videos
-document.addEventListener("DOMContentLoaded", () => {
-  renderVideos("filmmaking", '[data-category="filmmaking"]', "Filmmaking");
+observeReveals();
 
-  renderVideos(
-    "cinematography",
-    '[data-category="cinematography"]',
-    "Cinematography"
-  );
+/* LOADER */
 
-  renderVideos("motion", '[data-category="motion"]', "Motion Design");
+window.addEventListener("load", () => {
+  document.body.classList.remove("loading");
 
-  // Mobile navigation
-  const menuButton = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector(".nav-links");
+  window.setTimeout(() => {
+    document.querySelector(".page-loader")?.classList.add("done");
+  }, 500);
+});
 
-  if (menuButton && navigation) {
-    menuButton.addEventListener("click", () => {
-      navigation.classList.toggle("open");
+/* FOOTER YEAR */
 
-      const isOpen = navigation.classList.contains("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-    });
+const yearElement = document.querySelector("#year");
 
-    navigation.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navigation.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-      });
-    });
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+/* CLOSE MOBILE MENU WHEN SCREEN EXPANDS */
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 650) {
+    closeMenu();
   }
-
-  // Automatic footer year
-  const year = document.querySelector("#year");
-  if (year) year.textContent = new Date().getFullYear();
 });
