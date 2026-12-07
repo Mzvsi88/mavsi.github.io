@@ -4,379 +4,230 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Mavsi The Creator | Filmmaker & Visual Storyteller</title>
-
-  <meta name="description" content="The creative world of Mavsi The Creator — filmmaker, cinematographer and motion designer.">
-
   <meta name="theme-color" content="#080808">
+  <meta name="description" content="Mavsi The Creator — filmmaker, cinematographer, video editor and motion designer.">
+  <title>Mavsi The Creator | Visual Storyteller</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
+  <div class="page-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-name">MAVSI<span>.</span></span>
+      <div class="loader-track"><span></span></div>
+      <small>CREATING YOUR EXPERIENCE</small>
+    </div>
+  </div>
 
-  <!-- NAVIGATION -->
-  <header class="site-header">
-    <a href="#home" class="brand">
-      MAVSI<span>.</span>
-    </a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Mavsi The Creator home">
+        MAVSI<span>.</span>
+      </a>
 
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span>
-      <span></span>
-    </button>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
 
-    <nav class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
-    </nav>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#work" class="nav-link">Selected work</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#contact" class="nav-link nav-contact">Let's talk <span>↗</span></a>
+      </nav>
+    </header>
 
-    <a href="#contact" class="header-cta">Let's talk <span>↗</span></a>
-  </header>
-
-
-  <main>
-
-    <!-- HERO -->
-    <section class="hero" id="home">
-
-      <div class="hero-top">
-        <span class="eyebrow">INDEPENDENT CREATIVE / NIGERIA</span>
-        <span class="hero-index">PORTFOLIO — 2026</span>
-      </div>
-
-      <div class="hero-content">
-        <p class="hero-intro">WELCOME TO MY CREATIVE SPACE</p>
-
-        <h1>
-          I MAKE<br>
-          IDEAS <em>MOVE.</em>
-        </h1>
-
-        <div class="hero-bottom">
-          <p>
-            Filmmaker, visual storyteller and motion designer.
-            Creating visual experiences that make people feel something.
-          </p>
-
-          <a href="#work" class="round-link" aria-label="Explore my work">
-            ↓
-          </a>
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-topline reveal">
+          <span>INDEPENDENT CREATIVE</span>
+          <span class="availability"><i></i> AVAILABLE FOR SELECT PROJECTS</span>
         </div>
-      </div>
 
-      <div class="hero-footer">
-        <span>CREATIVITY WITHOUT LIMITS.</span>
-        <span>SCROLL TO EXPLORE ↓</span>
-      </div>
+        <div class="hero-content">
+          <div class="hero-copy">
+            <p class="eyebrow reveal">FILMMAKER · VISUAL STORYTELLER</p>
+            <h1 class="hero-title">
+              <span class="title-line reveal">Ideas into</span>
+              <span class="title-line title-outline reveal">VISUALS<span class="title-dot">.</span></span>
+            </h1>
 
-    </section>
+            <div class="hero-bottom reveal">
+              <p>
+                I’m Mavsi — a filmmaker, cinematographer,
+                video editor and motion designer creating
+                visuals that make ideas feel alive.
+              </p>
+              <a href="#work" class="round-link" aria-label="Explore selected work">
+                <span>↓</span>
+              </a>
+            </div>
+          </div>
 
+          <div class="hero-image-wrap reveal">
+            <div class="hero-image-frame">
+              <img
+                src="878EE1EF-5D3C-4D9D-9C04-E714239076A4.png"
+                alt="Portrait of Mavsi The Creator"
+                class="hero-image"
+              >
+              <div class="image-index">01 / MAVSI</div>
+            </div>
+            <span class="image-side-note">THE CREATIVE BEHIND THE FRAME</span>
+          </div>
+        </div>
 
-    <!-- INTRODUCTION -->
-    <section class="intro-section section-padding">
+        <div class="hero-footer reveal">
+          <span>BASED IN NIGERIA</span>
+          <span>SCROLL TO EXPLORE</span>
+          <span>EST. IN CREATIVITY</span>
+        </div>
+      </section>
 
-      <div class="section-label">
-        <span>01 / THE CREATIVE</span>
-        <span>INTRODUCTION</span>
-      </div>
-
-      <div class="intro-content">
-        <h2>
-          Not just creating visuals.
-          <span>Creating experiences.</span>
-        </h2>
-
-        <p>
-          I am Mavsi The Creator, an independent creative passionate
-          about filmmaking, cinematography and motion design.
-          I turn ideas into visual stories, one frame at a time.
+      <section class="intro-section section-pad">
+        <div class="section-kicker reveal">
+          <span>01 — INTRODUCTION</span>
+          <span>A CREATIVE PRACTICE</span>
+        </div>
+        <p class="intro-statement reveal">
+          I turn <span>ideas</span> into meaningful visual
+          experiences through film, design and motion.
         </p>
-      </div>
+      </section>
 
-    </section>
-
-
-    <!-- WORK -->
-    <section class="work-section section-padding" id="work">
-
-      <div class="section-label">
-        <span>02 / SELECTED WORK</span>
-        <span>THE PORTFOLIO</span>
-      </div>
-
-      <div class="work-heading">
-        <h2>Selected <em>Works.</em></h2>
-        <p>A collection of visual stories and creative experiments.</p>
-      </div>
-
-
-      <!-- FILMMAKING -->
-      <div class="category-section">
-
-        <div class="category-heading">
+      <section class="work-section section-pad" id="work">
+        <div class="section-heading reveal">
           <div>
-            <span class="category-number">01</span>
+            <span class="section-number">02 — PORTFOLIO</span>
+            <h2>Selected <span>work.</span></h2>
+          </div>
+          <p>A collection of visuals, stories<br>and creative experiments.</p>
+        </div>
+
+        <div class="work-filters reveal" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All work <span>11</span></button>
+          <button class="filter-btn" data-filter="filmmaking">Filmmaking <span>03</span></button>
+          <button class="filter-btn" data-filter="cinematography">Cinematography <span>04</span></button>
+          <button class="filter-btn" data-filter="motion">Motion design <span>04</span></button>
+        </div>
+
+        <div class="work-grid" id="work-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="statement-section">
+        <div class="statement-bg">CREATE CREATE CREATE</div>
+        <div class="statement-content reveal">
+          <span class="section-number">03 — THE APPROACH</span>
+          <h2>Good visuals<br>make you <span>feel.</span></h2>
+          <p>
+            Every frame has a purpose. Every movement has a reason.
+            I believe in creating work that connects beyond the screen.
+          </p>
+        </div>
+      </section>
+
+      <section class="about-section section-pad" id="about">
+        <div class="section-kicker reveal">
+          <span>04 — ABOUT ME</span>
+          <span>THE PERSON BEHIND THE WORK</span>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-heading reveal">
+            <span class="section-number">A LITTLE ABOUT ME</span>
+            <h2>Hey, I'm<br><span>Mavsi.</span></h2>
+          </div>
+
+          <div class="about-copy reveal">
+            <p class="about-lead">
+              I'm a self-taught creative with a passion for
+              storytelling through visuals.
+            </p>
+            <p>
+              My work spans filmmaking, cinematography,
+              video editing and motion design. I enjoy
+              exploring ideas, experimenting with visuals
+              and finding fresh ways to tell stories.
+            </p>
+            <p>
+              For me, creativity is more than making things
+              look good. It's about giving an idea a visual
+              identity people can connect with.
+            </p>
+            <a href="#contact" class="text-link">LET'S CREATE SOMETHING <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-section section-pad" id="services">
+        <div class="section-heading reveal">
+          <div>
+            <span class="section-number">05 — WHAT I DO</span>
+            <h2>Creative <span>services.</span></h2>
+          </div>
+          <p>From the first idea<br>to the final frame.</p>
+        </div>
+
+        <div class="service-list">
+          <article class="service-item reveal">
+            <span class="service-index">01</span>
             <h3>Filmmaking</h3>
-          </div>
-
-          <span class="category-count">03 PROJECTS</span>
-        </div>
-
-        <div class="video-grid" data-category="filmmaking">
-          <!-- Videos inserted by script.js -->
-        </div>
-
-      </div>
-
-
-      <!-- CINEMATOGRAPHY -->
-      <div class="category-section">
-
-        <div class="category-heading">
-          <div>
-            <span class="category-number">02</span>
+            <span class="service-arrow">↗</span>
+          </article>
+          <article class="service-item reveal">
+            <span class="service-index">02</span>
             <h3>Cinematography</h3>
-          </div>
+            <span class="service-arrow">↗</span>
+          </article>
+          <article class="service-item reveal">
+            <span class="service-index">03</span>
+            <h3>Video editing</h3>
+            <span class="service-arrow">↗</span>
+          </article>
+          <article class="service-item reveal">
+            <span class="service-index">04</span>
+            <h3>Motion design</h3>
+            <span class="service-arrow">↗</span>
+          </article>
+        </div>
+      </section>
 
-          <span class="category-count">04 PROJECTS</span>
+      <section class="contact-section section-pad" id="contact">
+        <div class="contact-top reveal">
+          <span class="section-number">06 — GET IN TOUCH</span>
+          <span>HAVE A PROJECT IN MIND?</span>
         </div>
 
-        <div class="video-grid" data-category="cinematography">
-          <!-- Videos inserted by script.js -->
-        </div>
-
-      </div>
-
-
-      <!-- MOTION DESIGN -->
-      <div class="category-section">
-
-        <div class="category-heading">
-          <div>
-            <span class="category-number">03</span>
-            <h3>Motion Design</h3>
-          </div>
-
-          <span class="category-count">04 PROJECTS</span>
-        </div>
-
-        <div class="video-grid" data-category="motion">
-          <!-- Videos inserted by script.js -->
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- CREATIVE STATEMENT -->
-    <section class="statement-section">
-
-      <span class="eyebrow">A CREATIVE PHILOSOPHY</span>
-
-      <h2>
-        Every frame has a story.
-        <em>Every story deserves to be seen.</em>
-      </h2>
-
-      <span class="statement-signature">— MAVSI THE CREATOR</span>
-
-    </section>
-
-
-    <!-- ABOUT -->
-    <section class="about-section section-padding" id="about">
-
-      <div class="section-label">
-        <span>03 / BEHIND THE WORK</span>
-        <span>MY STORY</span>
-      </div>
-
-      <div class="about-layout">
-
-        <div class="portrait-frame">
-          <img
-            src="media/mavsi-portrait.jpg"
-            alt="Portrait of Mavsi The Creator"
-            onerror="this.style.display='none'; this.parentElement.classList.add('portrait-placeholder');"
-          >
-
-          <span class="portrait-caption">THE CREATIVE BEHIND THE CAMERA</span>
-        </div>
-
-        <div class="about-copy">
-
-          <span class="eyebrow">A LITTLE ABOUT ME</span>
-
-          <h2>
-            The person<br>
-            behind the <em>vision.</em>
-          </h2>
-
-          <p>
-            My name is Emmanuel Chigozirim, professionally known as
-            Mavsi The Creator.
-          </p>
-
-          <p>
-            Born in Lagos and originally from Delta State, my journey
-            has taken me through different places and experiences.
-            In 2019, I relocated to Onitsha, Anambra State.
-          </p>
-
-          <p>
-            My passion for visual storytelling continues to shape
-            how I see the world. What started as an interest in
-            creating has grown into a commitment to bringing ideas
-            to life through visuals.
-          </p>
-
-          <p>
-            I am still learning, experimenting and building.
-            Every project is another opportunity to become better.
-          </p>
-
-          <a href="#contact" class="text-link">
-            WORK WITH ME <span>↗</span>
+        <div class="contact-main reveal">
+          <h2>Let's bring<br>your ideas <span>to life.</span></h2>
+          <a class="contact-circle" href="mailto:Mavsimech@gmail.com" aria-label="Email Mavsi">
+            <span>START A<br>PROJECT ↗</span>
           </a>
-
         </div>
 
-      </div>
-
-    </section>
-
-
-    <!-- SERVICES -->
-    <section class="services-section section-padding" id="services">
-
-      <div class="section-label">
-        <span>04 / WHAT I DO</span>
-        <span>CREATIVE SERVICES</span>
-      </div>
-
-      <div class="services-heading">
-        <h2>Ideas into <em>reality.</em></h2>
-
-        <p>
-          From the first concept to the final frame,
-          let's create something worth remembering.
-        </p>
-      </div>
-
-      <div class="services-list">
-
-        <div class="service-item">
-          <span>01</span>
-          <h3>Filmmaking</h3>
-          <span class="service-arrow">↗</span>
+        <div class="contact-details reveal">
+          <a href="mailto:Mavsimech@gmail.com">Mavsimech@gmail.com</a>
+          <a href="https://wa.me/2347026906976" target="_blank" rel="noopener">WHATSAPP ↗</a>
         </div>
+      </section>
+    </main>
 
-        <div class="service-item">
-          <span>02</span>
-          <h3>Event Videography</h3>
-          <span class="service-arrow">↗</span>
-        </div>
-
-        <div class="service-item">
-          <span>03</span>
-          <h3>Cinematography</h3>
-          <span class="service-arrow">↗</span>
-        </div>
-
-        <div class="service-item">
-          <span>04</span>
-          <h3>Motion Design</h3>
-          <span class="service-arrow">↗</span>
-        </div>
-
-        <div class="service-item">
-          <span>05</span>
-          <h3>Creative Editing</h3>
-          <span class="service-arrow">↗</span>
-        </div>
-
+    <footer class="site-footer">
+      <a class="footer-brand" href="#home">MAVSI<span>.</span></a>
+      <span>© <span id="year"></span> MAVSI THE CREATOR</span>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/heismavsi/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+        <a href="https://www.tiktok.com/@heismavsi" target="_blank" rel="noopener">TIKTOK ↗</a>
       </div>
-
-    </section>
-
-
-    <!-- CONTACT -->
-    <section class="contact-section section-padding" id="contact">
-
-      <div class="section-label">
-        <span>05 / LET'S CREATE</span>
-        <span>GET IN TOUCH</span>
-      </div>
-
-      <div class="contact-content">
-
-        <span class="eyebrow">HAVE A PROJECT IN MIND?</span>
-
-        <h2>
-          Let's bring<br>
-          your ideas <em>to life.</em>
-        </h2>
-
-        <a href="mailto:Mavsimech@gmail.com" class="contact-email">
-          Mavsimech@gmail.com <span>↗</span>
-        </a>
-
-        <a
-          href="https://wa.me/2347026906976"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-button"
-        >
-          START A CONVERSATION ↗
-        </a>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-
-    <a href="#home" class="footer-brand">MAVSI<span>.</span></a>
-
-    <p>Ideas deserve to be seen.</p>
-
-    <div class="social-links">
-
-      <a href="https://www.instagram.com/heismavsi/"
-         target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-
-      <a href="https://www.tiktok.com/@heismavsi"
-         target="_blank" rel="noopener noreferrer">TikTok ↗</a>
-
-      <a href="mailto:Mavsimech@gmail.com">Email ↗</a>
-
-    </div>
-
-    <div class="footer-bottom">
-      <span>© <span id="year">2026</span> MAVSI THE CREATOR</span>
-      <span>DESIGNED WITH INTENTION.</span>
-    </div>
-
-  </footer>
-
-
-  <script src="script.js"></script>
-
+      <a class="back-top" href="#home">BACK TO TOP ↑</a>
+    </footer>
+  </div>
 </body>
 </html>
-</html></div></html></html></html></html>}</html>
