@@ -1035,3 +1035,22 @@ button {
     transform: none;
   }
 }
+/* MAVSI LOADER FIX */
+
+.page-loader {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform 1s var(--ease),
+    opacity 0.6s ease,
+    visibility 1s;
+}
+
+.page-loader.done {
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
