@@ -78,7 +78,10 @@ const projects = [
   }
 ];
 
-/* RENDER PROJECT CARDS */
+
+/* =========================================
+   RENDER PROJECT CARDS
+========================================= */
 
 const workGrid = document.querySelector("#work-grid");
 
@@ -112,7 +115,10 @@ function renderProjects() {
 
 renderProjects();
 
-/* LOAD BUNNY PLAYER WHEN PLAY IS PRESSED */
+
+/* =========================================
+   LOAD BUNNY PLAYER WHEN PLAY IS PRESSED
+========================================= */
 
 workGrid?.addEventListener("click", (event) => {
   const button = event.target.closest(".play-button");
@@ -131,8 +137,10 @@ workGrid?.addEventListener("click", (event) => {
 
   iframe.title = "Mavsi The Creator portfolio video";
   iframe.loading = "lazy";
+
   iframe.allow =
     "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;";
+
   iframe.allowFullscreen = true;
   iframe.setAttribute("frameborder", "0");
 
@@ -140,7 +148,10 @@ workGrid?.addEventListener("click", (event) => {
   frame.appendChild(iframe);
 });
 
-/* CATEGORY FILTERS */
+
+/* =========================================
+   CATEGORY FILTERS
+========================================= */
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 
@@ -169,7 +180,10 @@ filterButtons.forEach((button) => {
   });
 });
 
-/* MOBILE NAVIGATION */
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
 
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
@@ -178,6 +192,7 @@ const navLinks = document.querySelectorAll(".nav-link");
 function closeMenu() {
   menuToggle?.classList.remove("open");
   mainNav?.classList.remove("open");
+
   menuToggle?.setAttribute("aria-expanded", "false");
   menuToggle?.setAttribute("aria-label", "Open navigation");
 }
@@ -186,7 +201,9 @@ menuToggle?.addEventListener("click", () => {
   const isOpen = menuToggle.classList.toggle("open");
 
   mainNav?.classList.toggle("open", isOpen);
+
   menuToggle.setAttribute("aria-expanded", String(isOpen));
+
   menuToggle.setAttribute(
     "aria-label",
     isOpen ? "Close navigation" : "Open navigation"
@@ -197,7 +214,10 @@ navLinks.forEach((link) => {
   link.addEventListener("click", closeMenu);
 });
 
-/* ACTIVE NAV LINK */
+
+/* =========================================
+   ACTIVE NAV LINK
+========================================= */
 
 const sections = document.querySelectorAll("main section[id]");
 
@@ -223,7 +243,10 @@ if ("IntersectionObserver" in window) {
   sections.forEach((section) => navObserver.observe(section));
 }
 
-/* SCROLL REVEALS */
+
+/* =========================================
+   SCROLL REVEALS
+========================================= */
 
 let revealObserver;
 
@@ -236,6 +259,7 @@ function observeReveals() {
     revealElements.forEach((element) => {
       element.classList.add("visible");
     });
+
     return;
   }
 
@@ -263,17 +287,48 @@ function observeReveals() {
 
 observeReveals();
 
-/* LOADER */
 
-window.addEventListener("load", () => {
+/* =========================================
+   LOADER — FIXED
+========================================= */
+
+let loaderFinished = false;
+
+function finishLoader() {
+  if (loaderFinished) return;
+
+  loaderFinished = true;
+
   document.body.classList.remove("loading");
 
-  window.setTimeout(() => {
-    document.querySelector(".page-loader")?.classList.add("done");
-  }, 500);
-});
+  const loader = document.querySelector(".page-loader");
 
-/* FOOTER YEAR */
+  if (loader) {
+    loader.classList.add("done");
+  }
+}
+
+function startLoaderExit() {
+  setTimeout(finishLoader, 1300);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    startLoaderExit,
+    { once: true }
+  );
+} else {
+  startLoaderExit();
+}
+
+// Safety fallback
+setTimeout(finishLoader, 5000);
+
+
+/* =========================================
+   FOOTER YEAR
+========================================= */
 
 const yearElement = document.querySelector("#year");
 
@@ -281,7 +336,10 @@ if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
-/* CLOSE MOBILE MENU WHEN SCREEN EXPANDS */
+
+/* =========================================
+   CLOSE MOBILE MENU WHEN SCREEN EXPANDS
+========================================= */
 
 window.addEventListener("resize", () => {
   if (window.innerWidth > 650) {
