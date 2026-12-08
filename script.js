@@ -9,6 +9,10 @@
 const BUNNY_LIBRARY_ID = "828880";
 const BUNNY_PLAYER = "https://player.mediadelivery.net/embed";
 
+/* =========================================
+   PROJECT DATA
+========================================= */
+
 const projects = [
   {
     id: "794cf06d-89b7-4345-91cb-39d2305b86cd",
@@ -78,6 +82,73 @@ const projects = [
   }
 ];
 
+/* =========================================
+   SCROLL REVEALS
+   IMPORTANT: INITIALIZE BEFORE RENDERING
+========================================= */
+
+let revealObserver = null;
+
+function observeReveals() {
+  const revealElements = document.querySelectorAll(
+    ".reveal:not(.visible)"
+  );
+
+  if (!("IntersectionObserver" in window)) {
+    revealElements.forEach((element) => {
+      element.classList.add("visible");
+    });
+    return;
+  }
+
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
+    );
+  }
+
+  revealElements.forEach((element) => {
+    revealObserver.observe(element);
+  });
+}
+
+/* =========================================
+   PAGE LOADER
+========================================= */
+
+let loaderFinished = false;
+
+function finishLoader() {
+  if (loaderFinished) return;
+
+  loaderFinished = true;
+
+  document.body.classList.remove("loading");
+
+  const loader = document.querySelector(".page-loader");
+
+  if (loader) {
+    loader.classList.add("done");
+  }
+}
+
+window.addEventListener("load", () => {
+  window.setTimeout(finishLoader, 500);
+}, { once: true });
+
+// Safety fallback
+window.setTimeout(finishLoader, 5000);
 
 /* =========================================
    RENDER PROJECT CARDS
@@ -105,7 +176,9 @@ function renderProjects() {
 
       <div class="work-meta">
         <h3>${project.title}</h3>
-        <span>${project.category === "motion" ? "Motion Design" : project.category}</span>
+        <span>${project.category === "motion"
+          ? "Motion Design"
+          : project.category}</span>
       </div>
     </article>
   `).join("");
@@ -115,13 +188,13 @@ function renderProjects() {
 
 renderProjects();
 
-
 /* =========================================
-   LOAD BUNNY PLAYER WHEN PLAY IS PRESSED
+   BUNNY STREAM VIDEO PLAYER
 ========================================= */
 
 workGrid?.addEventListener("click", (event) => {
   const button = event.target.closest(".play-button");
+
   if (!button) return;
 
   const videoId = button.dataset.videoId;
@@ -148,7 +221,6 @@ workGrid?.addEventListener("click", (event) => {
   frame.appendChild(iframe);
 });
 
-
 /* =========================================
    CATEGORY FILTERS
 ========================================= */
@@ -167,7 +239,8 @@ filterButtons.forEach((button) => {
 
     document.querySelectorAll(".work-card").forEach((card) => {
       const shouldShow =
-        filter === "all" || card.dataset.category === filter;
+        filter === "all" ||
+        card.dataset.category === filter;
 
       card.classList.toggle("hidden", !shouldShow);
 
@@ -177,9 +250,10 @@ filterButtons.forEach((button) => {
         card.style.animation = "";
       }
     });
+
+    observeReveals();
   });
 });
-
 
 /* =========================================
    MOBILE NAVIGATION
@@ -214,9 +288,8 @@ navLinks.forEach((link) => {
   link.addEventListener("click", closeMenu);
 });
 
-
 /* =========================================
-   ACTIVE NAV LINK
+   ACTIVE NAVIGATION LINK
 ========================================= */
 
 const sections = document.querySelectorAll("main section[id]");
@@ -240,91 +313,16 @@ if ("IntersectionObserver" in window) {
     }
   );
 
-  sections.forEach((section) => navObserver.observe(section));
-}
-
-
-/* =========================================
-   SCROLL REVEALS
-========================================= */
-
-let revealObserver;
-
-function observeReveals() {
-  const revealElements = document.querySelectorAll(
-    ".reveal:not(.visible)"
-  );
-
-  if (!("IntersectionObserver" in window)) {
-    revealElements.forEach((element) => {
-      element.classList.add("visible");
-    });
-
-    return;
-  }
-
-  if (!revealObserver) {
-    revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -35px 0px"
-      }
-    );
-  }
-
-  revealElements.forEach((element) => {
-    revealObserver.observe(element);
+  sections.forEach((section) => {
+    navObserver.observe(section);
   });
 }
 
-observeReveals();
-
-
 /* =========================================
-   LOADER — FIXED
+   INITIAL SCROLL REVEALS
 ========================================= */
 
-let loaderFinished = false;
-
-function finishLoader() {
-  if (loaderFinished) return;
-
-  loaderFinished = true;
-
-  document.body.classList.remove("loading");
-
-  const loader = document.querySelector(".page-loader");
-
-  if (loader) {
-    loader.classList.add("done");
-  }
-}
-
-function startLoaderExit() {
-  setTimeout(finishLoader, 1300);
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener(
-    "DOMContentLoaded",
-    startLoaderExit,
-    { once: true }
-  );
-} else {
-  startLoaderExit();
-}
-
-// Safety fallback
-setTimeout(finishLoader, 5000);
-
+observeReveals();
 
 /* =========================================
    FOOTER YEAR
@@ -336,9 +334,8 @@ if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
-
 /* =========================================
-   CLOSE MOBILE MENU WHEN SCREEN EXPANDS
+   CLOSE MOBILE MENU ON RESIZE
 ========================================= */
 
 window.addEventListener("resize", () => {
