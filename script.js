@@ -3,7 +3,8 @@
 
 /* =========================================
    MAVSI THE CREATOR
-   Portfolio interactions and Bunny Stream
+   Portfolio JavaScript
+   Bunny Stream — Autoplay Muted
 ========================================= */
 
 const BUNNY_LIBRARY_ID = "828880";
@@ -83,19 +84,18 @@ const projects = [
 ];
 
 /* =========================================
-   SCROLL REVEALS
-   IMPORTANT: INITIALIZE BEFORE RENDERING
+   SCROLL REVEAL
 ========================================= */
 
 let revealObserver = null;
 
 function observeReveals() {
-  const revealElements = document.querySelectorAll(
+  const elements = document.querySelectorAll(
     ".reveal:not(.visible)"
   );
 
   if (!("IntersectionObserver" in window)) {
-    revealElements.forEach((element) => {
+    elements.forEach((element) => {
       element.classList.add("visible");
     });
     return;
@@ -105,10 +105,10 @@ function observeReveals() {
     revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
         });
       },
       {
@@ -118,7 +118,7 @@ function observeReveals() {
     );
   }
 
-  revealElements.forEach((element) => {
+  elements.forEach((element) => {
     revealObserver.observe(element);
   });
 }
@@ -143,15 +143,44 @@ function finishLoader() {
   }
 }
 
-window.addEventListener("load", () => {
-  window.setTimeout(finishLoader, 500);
-}, { once: true });
+window.addEventListener(
+  "load",
+  () => {
+    setTimeout(finishLoader, 500);
+  },
+  { once: true }
+);
 
-// Safety fallback
-window.setTimeout(finishLoader, 5000);
+// Backup in case the page load event is delayed.
+setTimeout(finishLoader, 5000);
 
 /* =========================================
-   RENDER PROJECT CARDS
+   BUNNY STREAM PLAYER
+========================================= */
+
+function createBunnyPlayer(videoId) {
+  const iframe = document.createElement("iframe");
+
+  iframe.src =
+    `${BUNNY_PLAYER}/${BUNNY_LIBRARY_ID}/${videoId}` +
+    "?autoplay=true&muted=true&loop=true&preload=true";
+
+  iframe.title = "Mavsi The Creator portfolio video";
+
+  iframe.loading = "lazy";
+
+  iframe.allow =
+    "autoplay; fullscreen; picture-in-picture; encrypted-media";
+
+  iframe.allowFullscreen = true;
+
+  iframe.setAttribute("frameborder", "0");
+
+  return iframe;
+}
+
+/* =========================================
+   RENDER PROJECTS
 ========================================= */
 
 const workGrid = document.querySelector("#work-grid");
@@ -160,66 +189,61 @@ function renderProjects() {
   if (!workGrid) return;
 
   workGrid.innerHTML = projects.map((project) => `
-    <article class="work-card reveal" data-category="${project.category}">
+    <article
+      class="work-card reveal"
+      data-category="${project.category}"
+    >
       <div class="video-frame">
-        <span class="video-number">PROJECT ${project.number}</span>
+        <span class="video-number">
+          PROJECT ${project.number}
+        </span>
 
         <div class="video-placeholder">
-          <button
-            class="play-button"
-            type="button"
-            aria-label="Play ${project.title}"
-            data-video-id="${project.id}"
-          >▶</button>
+          <span class="video-loading">Loading video...</span>
         </div>
       </div>
 
       <div class="work-meta">
         <h3>${project.title}</h3>
-        <span>${project.category === "motion"
-          ? "Motion Design"
-          : project.category}</span>
+        <span>
+          ${project.category === "motion"
+            ? "Motion Design"
+            : project.category}
+        </span>
       </div>
     </article>
   `).join("");
 
   observeReveals();
+
+  loadPortfolioVideos();
+}
+
+/* =========================================
+   AUTOPLAY ALL 11 VIDEOS
+========================================= */
+
+function loadPortfolioVideos() {
+  const videoFrames = document.querySelectorAll(
+    ".work-card .video-frame"
+  );
+
+  videoFrames.forEach((frame, index) => {
+    if (frame.dataset.loaded === "true") return;
+
+    const project = projects[index];
+
+    if (!project) return;
+
+    frame.dataset.loaded = "true";
+
+    const iframe = createBunnyPlayer(project.id);
+
+    frame.appendChild(iframe);
+  });
 }
 
 renderProjects();
-
-/* =========================================
-   BUNNY STREAM VIDEO PLAYER
-========================================= */
-
-workGrid?.addEventListener("click", (event) => {
-  const button = event.target.closest(".play-button");
-
-  if (!button) return;
-
-  const videoId = button.dataset.videoId;
-  const frame = button.closest(".video-frame");
-
-  if (!videoId || !frame) return;
-
-  const iframe = document.createElement("iframe");
-
-  iframe.src =
-    `${BUNNY_PLAYER}/${BUNNY_LIBRARY_ID}/${videoId}` +
-    "?autoplay=true&preload=true";
-
-  iframe.title = "Mavsi The Creator portfolio video";
-  iframe.loading = "lazy";
-
-  iframe.allow =
-    "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;";
-
-  iframe.allowFullscreen = true;
-  iframe.setAttribute("frameborder", "0");
-
-  frame.innerHTML = "";
-  frame.appendChild(iframe);
-});
 
 /* =========================================
    CATEGORY FILTERS
@@ -238,17 +262,11 @@ filterButtons.forEach((button) => {
     button.classList.add("active");
 
     document.querySelectorAll(".work-card").forEach((card) => {
-      const shouldShow =
+      const visible =
         filter === "all" ||
         card.dataset.category === filter;
 
-      card.classList.toggle("hidden", !shouldShow);
-
-      if (shouldShow) {
-        card.style.animation = "none";
-        void card.offsetWidth;
-        card.style.animation = "";
-      }
+      card.classList.toggle("hidden", !visible);
     });
 
     observeReveals();
@@ -261,6 +279,7 @@ filterButtons.forEach((button) => {
 
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
+
 const navLinks = document.querySelectorAll(".nav-link");
 
 function closeMenu() {
@@ -268,7 +287,11 @@ function closeMenu() {
   mainNav?.classList.remove("open");
 
   menuToggle?.setAttribute("aria-expanded", "false");
-  menuToggle?.setAttribute("aria-label", "Open navigation");
+
+  menuToggle?.setAttribute(
+    "aria-label",
+    "Open navigation"
+  );
 }
 
 menuToggle?.addEventListener("click", () => {
@@ -276,7 +299,10 @@ menuToggle?.addEventListener("click", () => {
 
   mainNav?.classList.toggle("open", isOpen);
 
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute(
+    "aria-expanded",
+    String(isOpen)
+  );
 
   menuToggle.setAttribute(
     "aria-label",
@@ -289,10 +315,12 @@ navLinks.forEach((link) => {
 });
 
 /* =========================================
-   ACTIVE NAVIGATION LINK
+   ACTIVE NAVIGATION
 ========================================= */
 
-const sections = document.querySelectorAll("main section[id]");
+const sections = document.querySelectorAll(
+  "main section[id]"
+);
 
 if ("IntersectionObserver" in window) {
   const navObserver = new IntersectionObserver(
@@ -303,7 +331,8 @@ if ("IntersectionObserver" in window) {
         navLinks.forEach((link) => {
           link.classList.toggle(
             "active",
-            link.getAttribute("href") === `#${entry.target.id}`
+            link.getAttribute("href") ===
+              `#${entry.target.id}`
           );
         });
       });
@@ -319,12 +348,6 @@ if ("IntersectionObserver" in window) {
 }
 
 /* =========================================
-   INITIAL SCROLL REVEALS
-========================================= */
-
-observeReveals();
-
-/* =========================================
    FOOTER YEAR
 ========================================= */
 
@@ -335,7 +358,7 @@ if (yearElement) {
 }
 
 /* =========================================
-   CLOSE MOBILE MENU ON RESIZE
+   CLOSE MENU ON RESIZE
 ========================================= */
 
 window.addEventListener("resize", () => {
@@ -343,3 +366,9 @@ window.addEventListener("resize", () => {
     closeMenu();
   }
 });
+
+/* =========================================
+   INITIALIZE REVEALS
+========================================= */
+
+observeReveals();
